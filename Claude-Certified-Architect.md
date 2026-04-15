@@ -10,6 +10,8 @@ The Explore → Plan → Code → Commit Workflow  **- Mantra **
 
 Start with  [Claude Code 101](https://anthropic.skilljar.com/claude-code-101/469792)
 
+### Memory - Claude.md
+
 ### Context 
 
 ### MCP
@@ -31,5 +33,15 @@ You want to run local scripts to manipulate files or automate tasks on your mach
 You are building agentic microservices that need to operate headlessly in the cloud.
 You require real-time data access from external systems like databases, ticket trackers, or event streaming platforms.
 You need a standard, secure interface to handle authentication (OAuth 2.1) and communication across distributed network resources.
+
+### Hooks
+Hooks let you run commands at specific points in Claude Code's lifecycle. The key difference between hooks and everything else covered in this course is that hooks are deterministic — they always run. The same set of instructions can be given in the claude.md file, but due to nature of AI being non deterministic it may or may not run, with hooks it will surely run, finally block in java
+
+**Common use cases include:**
+
+* Auto-formatting after file edits
+* Logging all executed commands for compliance
+* Blocking dangerous operations like modifying production files
+* Sending yourself notifications when Claude finishes a task  
 
 
