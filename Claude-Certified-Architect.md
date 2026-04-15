@@ -45,3 +45,7 @@ Hooks let you run commands at specific points in Claude Code's lifecycle. The ke
 * Sending yourself notifications when Claude finishes a task  
 
 
+## References
+
+[Skills vs MCP](https://www.youtube.com/watch?v=pvxNcQTcIy4)
+[The 7 Skills You Need to Build AI Agents](https://www.youtube.com/watch?v=mtiOK2QG9Q0)
