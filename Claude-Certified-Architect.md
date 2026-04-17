@@ -1,5 +1,10 @@
 This is the home page to include all my notes for preparation for CCA. _ Right now available for only partner sites_
 
+## Agentic Workflow vs Autonomous Agents
+
+<img width="841" height="784" alt="image" src="https://github.com/user-attachments/assets/e33b1c87-eaa5-4fa9-9e58-9a5c7aeccd80" />
+
+
 ## Setting up 
 
 [Setting up CLI on Windows](https://support.claude.com/en/articles/14552382-your-first-day-in-claude-code)
