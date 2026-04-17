@@ -44,6 +44,8 @@ Hooks let you run commands at specific points in Claude Code's lifecycle. The ke
 * Blocking dangerous operations like modifying production files
 * Sending yourself notifications when Claude finishes a task  
 
+Hooks are also a folder with a settings.json which has various events when hooks should be invoked 
+
 
 ## References
 
