@@ -7,6 +7,8 @@ Understanding how code interacts with Claude:
 * Claude API: Routes requests to the model.
 * Claude Servers: The engine (the model itself).
 
+
+
 ## The messages.create() Function
 Requires 5 key parameters:
 
@@ -15,6 +17,30 @@ Requires 5 key parameters:
 **System:** (Optional) Persistent job instructions. - these are system prompts setting guidelines, roles, guardrails
 **Tools:** (Optional) Definitions of available actions.
 **Messages:** (Required) The conversation history.
+
+```json
+{
+  "model": "claude-sonnet-4-6",
+  "max_tokens": 1024,
+  "system": "You are a helpful assistant.",
+  "messages": [
+    {"role": "user", "content": "Hi!"},
+    {"role": "assistant", "content": "Hello!"},
+    {"role": "user", "content": "How are you?"}
+  ],
+  "tools": [...],
+  "tool_choice": {"type": "auto"}
+}
+```
+
+**Key fields:**
+- `model` — model selection (`claude-opus-4-6`, `claude-sonnet-4-6`, `claude-haiku-4-5`)
+- `max_tokens` — maximum number of tokens in the response
+- `system` — the system prompt (defines model behavior)
+- `messages` — conversation history (**you must send the full history** to maintain coherence)
+- `tools` — definitions of available tools
+- `tool_choice` — tool selection strategy
+
 
 Tools: Descriptions, Not Code
 Crucial distinction: You provide a name, description, and input schema. Claude never sees your internal implementation.
