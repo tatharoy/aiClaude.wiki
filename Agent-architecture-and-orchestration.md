@@ -7,6 +7,37 @@ Understanding how code interacts with Claude:
 * Claude API: Routes requests to the model.
 * Claude Servers: The engine (the model itself).
 
+## The messages.create() Function
+Requires 5 key parameters:
+
+**Model:** (Required) Opus, Sonnet, or Haiku.
+**Max Tokens:** (Required) Hard cap to prevent infinite generation or cutoff.
+**System:** (Optional) Persistent job instructions. - these are system prompts setting guidelines, roles, guardrails
+**Tools:** (Optional) Definitions of available actions.
+**Messages:** (Required) The conversation history.
+
+Tools: Descriptions, Not Code
+Crucial distinction: You provide a name, description, and input schema. Claude never sees your internal implementation.
+Flow: Claude requests a tool use -> You execute the implementation -> You send the result back as a tool result.
+
+4. The 4-Step Agentic Loop
+Repeat until **stop_reason** is **end_turn**:
+
+Send: Call messages.create() with full context.
+Check: Inspect stop_reason (Do NOT parse text).
+Execute: Run requested tools from the content array.
+Append: Add response and results to history, then loop.
+
+5. stop_reason & Control
+tool_use: Continue loop; Claude requires a tool result.
+end_turn: Loop finished; present final answer.
+max_tokens: Response cutoff; handle carefully.
+
+6. Anti-Patterns to Avoid
+Text Parsing: Do not look for "Done" or "Finished" in the output.
+Fixed Iteration Caps: Don't rely on for i in range(5) as the primary control.
+Keyword Detection: Don't trigger tools based on text content; use the tool_use blocks.
+
 
 ## References
 
