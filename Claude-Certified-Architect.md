@@ -51,8 +51,30 @@ Hooks let you run commands at specific points in Claude Code's lifecycle. The ke
 
 Hooks are also a folder with a settings.json which has various events when hooks should be invoked 
 
+# Certification Basics
+
+| Domain | Weight |
+|---|---|
+| 1. Agent architecture and orchestration | **27%** |
+| 2. Tool design and MCP integration | **18%** |
+| 3. Claude Code configuration and workflows | **20%** |
+| 4. Prompt engineering and structured output | **20%** |
+| 5. Context management and reliability | **15%** |
+
+# Agent architecture and orchestration
+
+
+1. The Communication Stack
+Understanding how code interacts with Claude:
+
+* Your Code: The application layer (Python/JS).
+* Anthropic SDK: Handles the heavy lifting (retries, auth, response parsing).
+* Claude API: Routes requests to the model.
+* Claude Servers: The engine (the model itself).
+
 
 ## References
 
 [Skills vs MCP](https://www.youtube.com/watch?v=pvxNcQTcIy4)
 [The 7 Skills You Need to Build AI Agents](https://www.youtube.com/watch?v=mtiOK2QG9Q0)
+
