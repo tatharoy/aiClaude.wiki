@@ -27,12 +27,8 @@ A standardized, pluggable infrastructure that connects AI agents to external dat
 
 Agent Skills are folders of instructions, resources, and scripts that tell an agent what to do. There are skills for different specific tasks which they are good at, like skills for code review, to write unit tests. Skills are .md markdown files under skills folder, the agents find for the right skills based on the prompt given to the agent. Essentially an extended, modular prompt contained in a Markdown file, often accompanied by local scripts (Python, Bash, etc.) and reference files. They act as specialized instructions or procedural guides that tell an agent how to perform specific tasks. Skills are better than prompts and instructions because all skills are not needed to be loaded in the context, without giving / commands. based on the description of the skills, the agent pick up the right skill. A typical skill has the following folder
 
-`my-skill/
-├── SKILL.md          # Required: metadata + instructions
-├── scripts/          # Optional: executable code
-├── references/       # Optional: documentation
-├── assets/           # Optional: templates, resources
-└── ...               # Any additional files or directories`  
+<img width="707" height="235" alt="image" src="https://github.com/user-attachments/assets/d97036a7-e2c4-4d2c-bbef-f2f51836dfb0" />
+
 
 ### Optional directories
 [​](https://agentskills.io/specification#scripts/)
