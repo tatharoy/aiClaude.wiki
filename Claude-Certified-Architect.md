@@ -25,7 +25,58 @@ A standardized, pluggable infrastructure that connects AI agents to external dat
 
 ### Skills
 
-Agent Skills are folders of instructions, resources, scripts that tells an agent what to do. There are skills for different specific tasks which they are good at, like skills for code review, skills to write unit tests. Skills are .md markdown files under skills folder, the agents find for the right skills based on the prompt given to the agent. Essentially an extended, modular prompt contained in a markdown file, often accompanied by local scripts (Python, Bash, etc.) and reference files. They act as specialized instructions or procedural guides that tell an agent how to perform specific tasks
+Agent Skills are folders of instructions, resources, and scripts that tell an agent what to do. There are skills for different specific tasks which they are good at, like skills for code review, to write unit tests. Skills are .md markdown files under skills folder, the agents find for the right skills based on the prompt given to the agent. Essentially an extended, modular prompt contained in a Markdown file, often accompanied by local scripts (Python, Bash, etc.) and reference files. They act as specialized instructions or procedural guides that tell an agent how to perform specific tasks. Skills are better than prompts and instructions because all skills are not needed to be loaded in the context, without giving / commands. based on the description of the skills, the agent pick up the right skill. A typical skill has the following folder
+
+my-skill/
+├── SKILL.md          # Required: metadata + instructions
+├── scripts/          # Optional: executable code
+├── references/       # Optional: documentation
+├── assets/           # Optional: templates, resources
+└── ...               # Any additional files or directories   
+
+### Optional directories
+[​](https://agentskills.io/specification#scripts/)
+**scripts/**
+Contains executable code that agents can run. Scripts should:
+* Be self-contained or clearly document dependencies
+* Include helpful error messages
+* Handle edge cases gracefully
+Supported languages depend on the agent implementation. Common options include Python, Bash, and JavaScript.
+
+
+**references/**
+Contains additional documentation that agents can read when needed:
+* REFERENCE.md - Detailed technical reference
+* FORMS.md - Form templates or structured data formats
+* Domain-specific files (finance.md, legal.md, etc.)
+Keep individual [reference files](https://agentskills.io/specification#file-references) focused. Agents load these on demand, so smaller files mean less use of context.
+
+**assets/**
+Contains static resources:
+Templates (document templates, configuration templates)
+Images (diagrams, examples)
+Data files (lookup tables, schemas)
+
+**Progressive disclosure**
+Agents load skills progressively, pulling in more detail only as a task calls for it. Skills should be structured to take advantage of this:
+Metadata (~100 tokens): The name and description fields are loaded at startup for all skills
+Instructions (< 5000 tokens recommended): The full SKILL.md body is loaded when the skill is activated
+Resources (as needed): Files (e.g. those in scripts/, references/, or assets/) are loaded only when required
+Keep your main SKILL.md under 500 lines. Move detailed reference material to separate files.
+[​](https://agentskills.io/specification#file-references)
+File references
+When referencing other files in your skill, use relative paths from the skill root:
+SKILL.md
+
+Use the [skills-ref](https://github.com/agentskills/agentskills/tree/main/skills-ref) reference library to validate your skills:
+skills-ref validate ./my-skill
+This checks that your SKILL.md frontmatter is valid and follows all naming conventions.
+[Overview](https://agentskills.io/home)
+[Client Showcase](https://agentskills.io/clients)
+
+Skills has hierarchical structure -> Enterprise -> Personal (~/.claude/skills) -> Project -> Plugins
+
+All the fields of skills.md are mentioned in [agentskills.io](https://agentskills.io/home)   
 
 **Use Agent Skills when:**
 
