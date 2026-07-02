@@ -15,7 +15,7 @@ The Explore → Plan → Code → Commit Workflow  **- Mantra **
 
 Start with  [Claude Code 101](https://anthropic.skilljar.com/claude-code-101/469792)
 
-### Memory - Claude.md
+### Memory - Claude.md - always loads 
 
 ### Context 
 
