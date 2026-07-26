@@ -50,6 +50,11 @@ Tools: Descriptions, Not Code
 Crucial distinction: You provide a name, description, and input schema. Claude never sees your internal implementation.
 Flow: Claude requests a tool use -> You execute the implementation -> You send the result back as a tool result.
 
+## Stream Response
+
+<img width="857" height="795" alt="image" src="https://github.com/user-attachments/assets/ce9000bf-8375-47c5-bb8c-31e46ff8632f" />
+
+
 4. The 4-Step Agentic Loop
 Repeat until **stop_reason** is **end_turn**:
 
