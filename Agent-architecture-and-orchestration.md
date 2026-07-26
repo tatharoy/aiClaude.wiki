@@ -38,6 +38,7 @@ Requires 5 key parameters:
 - `max_tokens` — maximum number of tokens in the response
 - `system` — the system prompt (defines model behavior)
 - `messages` — conversation history (**you must send the full history** to maintain coherence)
+- `temperature` — 0.0 to 1.0; the higher the value, the more creative the answer becomes; that means when it goes through the neural network, higher temperature means more probable answers when determining the nextset of words
 - `tools` — definitions of available tools
 - `tool_choice` — tool selection strategy
 
