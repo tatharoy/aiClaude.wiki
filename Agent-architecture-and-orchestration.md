@@ -28,6 +28,8 @@ Requires 5 key parameters:
     {"role": "assistant", "content": "Hello!"},
     {"role": "user", "content": "How are you?"}
   ],
+  "temperature": 0.7,
+  "stream": True
   "tools": [...],
   "tool_choice": {"type": "auto"}
 }
@@ -38,7 +40,8 @@ Requires 5 key parameters:
 - `max_tokens` — maximum number of tokens in the response
 - `system` — the system prompt (defines model behavior)
 - `messages` — conversation history (**you must send the full history** to maintain coherence)
-- `temperature` — 0.0 to 1.0; the higher the value, the more creative the answer becomes; that means when it goes through the neural network, higher temperature means more probable answers when determining the nextset of words
+- `temperature` — 0.0 to 1.0; the higher the value, the more creative the answer becomes; that means when it goes through the neural network, higher temperature means more probable answers when determining the next set of words
+- stream : returns the LLMs response in streams, not at one go
 - `tools` — definitions of available tools
 - `tool_choice` — tool selection strategy
 
